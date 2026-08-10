@@ -1,0 +1,22 @@
+# --- Core stack (per assignment spec) ---
+# Azure clients aren't needed yet for this ingestion-only stage, but will be
+# added to this same file for later stages (embedding + Azure AI Search
+# indexing), e.g.:
+# azure-search-documents>=11.5
+# openai>=1.40
+
+# --- Document parsing ---
+pdfplumber>=0.11.4        # PDF text + table extraction
+python-docx>=1.1.2        # DOCX parsing/writing
+openpyxl>=3.1.5           # XLSX parsing (read_only streaming, merged cells)
+
+# --- Chunking / text processing ---
+tiktoken>=0.8.0            # token-count estimation for chunk sizing
+python-dateutil>=2.9.0     # robust "Effective Date: ..." parsing
+
+# --- Config ---
+python-dotenv>=1.0.1       # loads AZURE_SEARCH_ENDPOINT / AZURE_SEARCH_API_KEY etc. from .env
+
+# --- Testing (dev-only) ---
+pytest>=8.3.3
+fpdf2>=2.8.7                 # generates synthetic PDF fixtures for integration tests only
