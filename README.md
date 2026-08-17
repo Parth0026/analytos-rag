@@ -1,4 +1,4 @@
-# Analytos RAG
+# Grounded Enterprise Rag
 
 A production-oriented Retrieval-Augmented Generation (RAG) system for answering enterprise policy and business-document questions using grounded retrieval, Azure AI Search, and Azure OpenAI.
 
@@ -12,7 +12,7 @@ The core goal: answer enterprise document questions from retrieved company conte
 
 Enterprise documents contain critical information across policies, procedures, benefits documents, spreadsheets, and approval matrices. Traditional keyword search can find relevant text but does not reliably answer natural-language questions while preserving source context.
 
-Analytos RAG combines hybrid retrieval, metadata-aware search, semantic reranking, and grounded LLM generation to answer these questions while maintaining traceable citations back to the source documents.
+Grounded Enterprise Rag RAG combines hybrid retrieval, metadata-aware search, semantic reranking, and grounded LLM generation to answer these questions while maintaining traceable citations back to the source documents.
 
 ---
 
@@ -37,7 +37,7 @@ Metadata + Version Resolution
 Azure OpenAI Embeddings  (text-embedding-3-large, 3072-dim)
     │
     ▼
-Azure AI Search Index  (analytos-chunks)
+Azure AI Search Index  (Grounded Enterprise Rag-chunks)
 
                                 User Query
                                     │
@@ -111,14 +111,14 @@ A failure in one document does not terminate the run. The pipeline returns an `I
 
 Relevant source files: `src/search/indexer.py`, `src/search/index_schema.py`, `src/search/retriever.py`, `src/search/search_client.py`, `src/search/query_embedder.py`, `src/search/models.py`
 
-**Index:** `analytos-chunks` (Azure AI Search, Basic tier).
+**Index:** `Grounded Enterprise Rag-chunks` (Azure AI Search, Basic tier).
 
 **Retrieval strategy:**
 
 1. **BM25 / keyword search** — strong for exact enterprise terminology: policy names, identifiers, specific phrases.
 2. **Vector similarity search** — strong when the user's wording differs from the source document's wording.
 3. **RRF fusion** — combines both result sets into a single ranked candidate list.
-4. **Optional semantic reranking** — configured under `analytos-semantic-config`, applied as a refinement stage after fusion, not a mandatory step for every query.
+4. **Optional semantic reranking** — configured under `Grounded Enterprise Rag-semantic-config`, applied as a refinement stage after fusion, not a mandatory step for every query.
 
 The retriever exposes configurable `top_k`, `candidate_k`, metadata filters, semantic configuration, and reranking enable/disable — so retrieval behavior can be tuned per use case without code changes.
 
@@ -211,7 +211,7 @@ An answer is marked `GROUNDED` only when it contains at least one valid citation
 ## Project Structure
 
 ```
-analytos-rag/
+Grounded Enterprise Rag-rag/
 │
 ├── app/
 ├── architecture/
@@ -433,7 +433,7 @@ Broader coverage spans retrieval/generation integration, citation integrity, pro
 | Layer | Technology |
 |---|---|
 | Language | Python 3.12 |
-| Retrieval index | Azure AI Search (Basic tier) — index `analytos-chunks` |
+| Retrieval index | Azure AI Search (Basic tier) — index `Grounded Enterprise Rag-chunks` |
 | Retrieval strategy | Hybrid BM25 + vector search, RRF fusion, optional semantic reranking (Free plan, 1,000 requests/month) |
 | Embeddings | Azure OpenAI `text-embedding-3-large`, 3072 dimensions |
 | Generation | GPT-4.1-mini via Microsoft Foundry / Azure OpenAI-compatible endpoint |
